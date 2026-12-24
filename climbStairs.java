@@ -1,0 +1,18 @@
+class climbStairs {
+    public int climbStairs(int n) {
+        if (n <= 2) {
+            return n;
+        }
+
+        int first = 1;
+        int second = 2;
+
+        for (int i = 3; i <= n; i++) {
+            int ways = first + second;
+            first = second;
+            second = ways;
+        }
+
+        return second;
+    }
+}
